@@ -23,3 +23,5 @@ To restrict the main branch we included a [branch protection rule](https://githu
 ) to ensure our workflows pass status checks for all pull requests merged into the main branch.
 
 Ensure the Check GitHub Action get triggered by a change in a source file
+
+The `Do not allow bypassing the above settings` needs to be in place to allow the test from the local environment
