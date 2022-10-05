@@ -40,9 +40,7 @@ error: failed to push some refs to 'github.com:crgz/abbreviated_dates.git'
 
 We can leverage on a GitHub Action Workflows on push and restrict the main branch. We can use GitHub Actions to automatically test our code when a pull request is opened and require that all checks pass before it can be merged. Since the main branch cannot be pushed to directly, it wouldn't be possible to avoid the CI job.
 
-The GitHub Action for Checking the code has been writen in the file:
-
-.github/workflows/test.yml
+The GitHub Action for Checking the code has been writen in the file: `.github/workflows/test.yml`
 
 The content of the file is as follows:
 
