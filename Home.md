@@ -29,7 +29,14 @@ With this settings any attemp to push will be rejected:
 error: failed to push some refs to 'github.com:crgz/abbreviated_dates.git'
 ```
 
-###  The Pull Request Contexts
+###  GitHub Action for Checking the code
+
+The GitHub Action for Checking the code has been writen in the file:
+
+.github/workflows/test.yml
+
+The content of the file is as follows:
+
 ```yaml
 name: test
 on:
