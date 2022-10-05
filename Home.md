@@ -11,14 +11,16 @@ The abbreviated_dates Continuous Deployment relay on GitHub Action. It aims to a
 - [ ] continuous integration
 - [ ] continuous deployment
 
-## Continuous Testing
+### Continuous Testing
 
-Continuous testing is the process of executing automated tests as part of the software delivery pipeline to obtain immediate feedback on the business risks associated with a software release candidate. Continuous testing is a way of reducing waiting time for feedback to developers by introducing development environment-triggered tests as well as more traditional developer/tester-triggered tests. The goal of continuous testing is to provide fast and continuous feedback regarding the level of business risk in the latest build or release candidate. This information can then be used to determine if the software is ready to progress through the delivery pipeline at any given time.
+Continuous testing is the process of executing automated tests as part of the software delivery pipeline to obtain immediate feedback on the business risks associated with a software release candidate. The goal of continuous testing is to provide fast and continuous feedback regarding the level of business risk in the latest build or release candidate. This information can then be used to determine if the software is ready to progress through the delivery pipeline at any given time.
 
 The current approach is as follows:
 - Restrict direct commits to the main branch
 - Restrict commit push to only Pull Request
-- Restrict Pull Request merges based on successful execution of checks 
+- Restrict Pull Request merges based on successful execution of checks
+
+
  
 We can't use GitHub Actions to prevent a push; we would need a pre-receive hook to do that. GitHub's cloud version doesn't currently support that, although GitHub Enterprise Server (the on-premises version) does.
 
