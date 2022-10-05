@@ -20,8 +20,15 @@ We can leverage on a GitHub Action Workflows on push and restrict the main branc
 ### Branch protection rule
 
 To restrict the main branch we included a [branch protection rule](https://github.com/crgz/abbreviated_dates/settings/branch_protection_rules/29490942
-) to ensure our workflows pass status checks for all pull requests merged into the main branch.
+) to ensure our workflows pass status checks for all pull requests merged into the main branch. The `Do not allow bypassing the above settings` needs to be in place to allow the test from the local environment/
 
-Ensure the Check GitHub Action get triggered by a change in a source file
+With this settings any attemp to push will be rejected: 
 
-The `Do not allow bypassing the above settings` needs to be in place to allow the test from the local environment
+``` bash
+ ! [remote rejected] main -> main (protected branch hook declined)
+error: failed to push some refs to 'github.com:crgz/abbreviated_dates.git'
+```
+
+###  The Pull Request Contexts
+
+
