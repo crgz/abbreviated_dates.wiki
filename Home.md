@@ -1,8 +1,8 @@
 Welcome to the abbreviated_dates wiki!
 
-## Continuous deployment
+## Continuous Deployment Workflows
 
-Continuous deployment (CD) is a software engineering approach in which software functionalities are delivered frequently and through automated deployments.
+Continuous Deployment (CD) is a software engineering approach in which software functionalities are delivered frequently and through automated deployments.
 It can be viewed as a more complete form of automation than continuous delivery because in continuous delivery software functionalities are actually not deployed inspite of the fact of having the potential of being deployed.
 
 The abbreviated_dates Continuous Deployment relay on GitHub Action. It aims to achieve this goals:
@@ -15,4 +15,10 @@ The abbreviated_dates Continuous Deployment relay on GitHub Action. It aims to a
 
 We can't use GitHub Actions to prevent a push; we would need a pre-receive hook to do that. GitHub's cloud version doesn't currently support that, although GitHub Enterprise Server (the on-premises version) does.
 
-The goal is to run a GitHub Action Workflows on push and restrict the main branch. We can use GitHub Actions to automatically test our code when a pull request is opened and require that all checks pass before it can be merged. Since the main branch cannot be pushed to directly, it wouldn't be possible to avoid the CI job.
+We can leverage on a GitHub Action Workflows on push and restrict the main branch. We can use GitHub Actions to automatically test our code when a pull request is opened and require that all checks pass before it can be merged. Since the main branch cannot be pushed to directly, it wouldn't be possible to avoid the CI job.
+
+### Branch protection rule
+
+To restrict the main branch we included a [branch protection rule](https://github.com/crgz/abbreviated_dates/settings/branch_protection_rules/29490942
+) to ensure our workflows pass status checks for all pull requests merged into the main branch.
+
