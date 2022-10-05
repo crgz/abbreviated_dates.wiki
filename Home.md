@@ -21,10 +21,9 @@ The current approach is as follows:
 - Restrict Pull Request merges based on successful execution of checks
 
 ### Branch protection rule
-We can't use GitHub Actions to prevent a push; we would need a pre-receive hook to do that. GitHub's cloud version doesn't currently support that, although GitHub Enterprise Server (the on-premises version) does.
 
 To restrict the main branch we included a [branch protection rule](https://github.com/crgz/abbreviated_dates/settings/branch_protection_rules/29590588
-) to ensure our workflows pass status checks for all pull requests merged into the main branch. The `Do not allow bypassing the above settings` needs to be in place to allow the test from the local environment/
+) to ensure our workflows pass status checks for all pull requests merged into the main branch. The `Do not allow bypassing the above settings` needs to be in place to allow the test from the local environment:
 
 ![image](https://user-images.githubusercontent.com/5125929/194133407-a1985afa-fae2-4d24-8649-7920626ab701.png)
 
