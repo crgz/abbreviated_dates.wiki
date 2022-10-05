@@ -36,8 +36,7 @@ With this settings any attemp to push will be rejected:
 error: failed to push some refs to 'github.com:crgz/abbreviated_dates.git'
 ```
 
-###  GitHub Action for Checking the code
-
+###  GitHub Action
 
 We can leverage on a GitHub Action Workflows on push and restrict the main branch. We can use GitHub Actions to automatically test our code when a pull request is opened and require that all checks pass before it can be merged. Since the main branch cannot be pushed to directly, it wouldn't be possible to avoid the CI job.
 
