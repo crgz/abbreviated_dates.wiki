@@ -22,3 +22,4 @@ We can leverage on a GitHub Action Workflows on push and restrict the main branc
 To restrict the main branch we included a [branch protection rule](https://github.com/crgz/abbreviated_dates/settings/branch_protection_rules/29490942
 ) to ensure our workflows pass status checks for all pull requests merged into the main branch.
 
+Ensure the Check GitHub Action get triggered by a change in a source file
