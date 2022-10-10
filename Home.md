@@ -75,3 +75,15 @@ jobs:
             "target_url": "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           }'
 ```
+
+## Managing the automatic deletion of branches
+
+You can have head branches automatically deleted after pull requests are merged in your repository.
+
+1. On GitHub.com, navigate to the main page of the repository.
+1. Under your repository name, click  Settings.
+Repository settings button
+1. Under "Pull Requests", select or unselect **Automatically delete head branches**.
+Checkbox to enable or disable automatic deletion of branches
+
+![](https://docs.github.com/assets/cb-35317/images/help/repository/automatically-delete-branches.png)
