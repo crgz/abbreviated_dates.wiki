@@ -1,26 +1,24 @@
 Welcome to the abbreviated_dates wiki!
 ```mermaid
 gitGraph
-	commit
-	commit
-	branch hotfix
-	commit
+	commit id:"Start"
+	commit id:"New Feature branch"
+	branch feature
+	commit id:"Add new Feature"
+	commit id:"Automatic Test"
+	commit id:"Optional Release Labeling"
 	checkout main
-	commit
-	branch develop
-	commit
-	checkout hotfix
-	commit
-	checkout develop
-	commit
+	merge feature
+	commit id:"New release"
+	branch release
+	checkout release
 	checkout main
-	merge hotfix
-	checkout develop
-	merge hotfix
-	commit id:"develop head"
+	checkout release
+	commit id:"Append release files"
 	checkout main
-	merge develop
-	commit
+	merge release
+	commit id:"Automatic Submit"
+	commit id:"End"
 ```
 ## Continuous Delivery Workflows
 
