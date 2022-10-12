@@ -1,5 +1,27 @@
 Welcome to the abbreviated_dates wiki!
-
+```mermaid
+gitGraph
+	commit
+	commit
+	branch hotfix
+	commit
+	checkout main
+	commit
+	branch develop
+	commit
+	checkout hotfix
+	commit
+	checkout develop
+	commit
+	checkout main
+	merge hotfix
+	checkout develop
+	merge hotfix
+	commit id:"develop head"
+	checkout main
+	merge develop
+	commit
+```
 ## Continuous Delivery Workflows
 
 Continuous Delivery is the ability to get changes of all types—including new features, configuration changes, bug fixes and experiments—into production, or into the hands of users, safely and quickly in a sustainable way.
