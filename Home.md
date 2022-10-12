@@ -2,8 +2,7 @@ Welcome to the abbreviated_dates wiki!
 
 ## Continuous Delivery Workflows
 
-Continuous Delivery (CD) is a software engineering approach in which software functionalities are delivered frequently and through automated delivery.
-It can be viewed as a more complete form of automation than continuous delivery because in continuous delivery software functionalities are actually not deployed inspite of the fact of having the potential of being deployed.
+Continuous Delivery is the ability to get changes of all types—including new features, configuration changes, bug fixes and experiments—into production, or into the hands of users, safely and quickly in a sustainable way.
 
 The abbreviated_dates Continuous Delivery relay on GitHub Action. It aims to achieve this goals:
 
