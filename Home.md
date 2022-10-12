@@ -21,19 +21,58 @@ gitGraph
 	commit id:"End"
 ```
 
-We’ve recently added support for multiple date formats in multiple languages. This meant that our release process started to get a bit more tedious as more steps were introduced into making a new release for the SwiProplog Pack Repository. Completing the exact same steps for every release manually was a bottleneck for our team collaboration.
+Continuous Delivery is the ability to get changes of all types—including new features, configuration changes, bug fixes and experiments—into production, or into the hands of users, safely and quickly in a sustainable way. The goal was to make this process as seamless as possible for the engineer releasing new features. The current approach relays on using Github Actions combined with GNU Make recipes to automate as much of the process as possible. This article explains different parts of our process and how Github Actions was setup to achieve what we needed to.
 
-The goal was to make this process as seamless as possible for the engineer releasing new features. The current approach relays on using Github Actions combined with GNU Make recipes to automate as much of the process as possible. Thisd article explains different parts of our process and how Github Actions was setup to achieve what we needed to.
+## GitHub Action Workflows
 
-## Continuous Delivery Workflows
+The Continuous Delivery Process relay on four GitHub Actions Workflows to achieve this goals: 
 
-Continuous Delivery is the ability to get changes of all types—including new features, configuration changes, bug fixes and experiments—into production, or into the hands of users, safely and quickly in a sustainable way.
-
-The abbreviated_dates Continuous Delivery relay on GitHub Action. It aims to achieve this goals:
-
-- [ ] [Continuous Testing](https://en.wikipedia.org/wiki/Continuous_testing)
+- Run Unit Tests against source files included in a Pull Request targeting the main branch
 - [ ] continuous integration
 - [ ] continuous delivery
+
+<details>
+  <summary>Click me</summary>
+```yml
+name: Run Unit Tests against source files included in a Pull Request targeting the main branch
+on:
+  pull_request:
+    branches:
+      - main
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    if: ${{ ! startsWith(github.head_ref, 'release') }}
+    steps:
+      - name: Checkout Library Repository
+        uses: actions/checkout@v3
+      - name: Identify changes in source files
+        uses: dorny/paths-filter@v2
+        id: changes
+        with:
+          filters: |
+            src:
+              - 'prolog/**'
+              - 'prolog/**/*'
+      - name: Run Unit Tests if change in source files is detected
+        if: steps.changes.outputs.src == 'true'
+        run: make test
+      - name: ✅ Set the merge commit status check using GitHub REST API
+        # see https://docs.github.com/en/rest/reference/repos#create-a-commit-status
+        if: ${{ success() }}
+        run: |
+          curl --request POST \
+          --url https://api.github.com/repos/${{ github.repository }}/statuses/${{ github.sha }} \
+          --header 'authorization: Bearer ${{ secrets.GITHUB_TOKEN }}' \
+          --header 'content-type: application/json' \
+          --data '{
+            "context": "Staging Tests",
+            "state": "success",
+            "description": "Staging tests passed",
+            "target_url": "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          }'
+  ```
+</details>
 
 ## Continuous Testing
 
