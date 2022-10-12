@@ -23,8 +23,7 @@ gitGraph
 
 We’ve recently added support for multiple date formats in multiple languages. This meant that our release process started to get a bit more tedious as more steps were introduced into making a new release for the SwiProplog Pack Repository. Completing the exact same steps for every release manually was a bottleneck for our team collaboration.
 
-The goal was to make this process as seamless as possible for the engineer releasing new features. I decided to turn to using Github Actions to automate as much of the process as possible. In this post, I’ll explain different parts of our process and show you how I setup Github Actions to achieve what we needed to.
-
+The goal was to make this process as seamless as possible for the engineer releasing new features. The current approach relays on using Github Actions combined with GNU Make recipes to automate as much of the process as possible. Thisd article explains different parts of our process and how Github Actions was setup to achieve what we needed to.
 
 ## Continuous Delivery Workflows
 
