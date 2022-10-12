@@ -1,4 +1,4 @@
-# Using Github Actions to Automate Our Release Process
+# Continuous Delivery Process Automation
 ```mermaid
 gitGraph
 	commit id:"Start"
