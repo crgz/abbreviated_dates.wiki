@@ -1,4 +1,4 @@
-Welcome to the abbreviated_dates wiki!
+# Using Github Actions to Automate Our Release Process
 ```mermaid
 gitGraph
 	commit id:"Start"
