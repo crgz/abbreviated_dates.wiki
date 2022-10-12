@@ -20,6 +20,12 @@ gitGraph
 	commit id:"Automatic Submit"
 	commit id:"End"
 ```
+
+We’ve recently added support for multiple date formats in multiple languages. This meant that our release process started to get a bit more tedious as more steps were introduced into making a new release for the SwiProplog Pack Repository. Completing the exact same steps for every release manually was a bottleneck for our team collaboration.
+
+My goal was to make this process as seamless as possible for the engineer releasing new features. I decided to turn to using Github Actions to automate as much of the process as possible. In this post, I’ll explain different parts of our process and show you how I setup Github Actions to achieve what we needed to.
+
+
 ## Continuous Delivery Workflows
 
 Continuous Delivery is the ability to get changes of all types—including new features, configuration changes, bug fixes and experiments—into production, or into the hands of users, safely and quickly in a sustainable way.
