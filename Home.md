@@ -27,12 +27,9 @@ Continuous Delivery is the ability to get changes of all types—including new f
 
 The Continuous Delivery Process relay on four GitHub Actions Workflows to achieve this goals: 
 
-- Run Unit Tests against source files included in a Pull Request targeting the main branch
-- [ ] continuous integration
-- [ ] continuous delivery
-
 <details>
-  <summary>Click me</summary>
+  <summary>Run Unit Tests against source files included in a Pull Request targeting the main branch</summary>
+
 ```yml
 name: Run Unit Tests against source files included in a Pull Request targeting the main branch
 on:
@@ -71,8 +68,101 @@ jobs:
             "description": "Staging tests passed",
             "target_url": "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           }'
-  ```
+```
 </details>
+
+<details>
+  <summary>Create a new Version with Pull Request targeting the release branch</summary>
+
+```yml
+name: Create a new Version with Pull Request targeting the release branch
+
+on:
+  pull_request:
+    types: [ closed ]
+    branches:
+      - main
+jobs:
+  bump_version:
+    name: Create a new Version with Pull Request targeting the release branch
+    if: ${{ (github.event.pull_request.merged == true) && (contains(github.event.pull_request.labels.*.name, 'release')) && ! startsWith(github.head_ref, 'release') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Library Repository
+        uses: actions/checkout@v3
+      - name: Increase version counter and update version dependent files
+        run: make bump
+      - name: Set the VERSION variable int he GitHub Environment
+        run: echo "VERSION=$(awk -F=' ' '/current_version/{printf "v%s",$2}' .bumpversion.cfg)" >> $GITHUB_ENV
+      - name: Create Pull Request
+        id: cpr
+        uses: peter-evans/create-pull-request@v4
+        with:
+          token: ${{ secrets.PAT }}
+          branch: release
+          title: "Release: ${{ env.VERSION }} - ${{ github.event.pull_request.title }}"
+          delete-branch: true
+      - name: Check outputs
+        if: ${{ steps.cpr.outputs.pull-request-number }}
+        run: |
+          echo "Pull Request Number - ${{ steps.cpr.outputs.pull-request-number }}"
+          echo "Pull Request URL - ${{ steps.cpr.outputs.pull-request-url }}"
+      - name: Enable pull request automerge
+        uses: peter-evans/enable-pull-request-automerge@v2
+        with:
+          token: ${{ secrets.PAT }}
+          pull-request-number: ${{ steps.cpr.outputs.pull-request-number }}
+```
+</details>
+
+<details>
+  <summary>Create a new release based on current version</summary>
+
+```yml
+name: Create a new release based on current version
+on:
+  pull_request:
+    types: [ closed ]
+    branches:
+      - main
+jobs:
+  release:
+    name: Create a new release based on current version
+    if: github.event.pull_request.merged == true && startsWith(github.head_ref, 'release')
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Library Repository
+      uses: actions/checkout@v3
+    - name: Create a new release based on current version
+      env:
+        GITHUB_TOKEN: ${{ secrets.PAT }}
+      run: make release-if-new-version
+
+```
+</details>
+
+<details>
+  <summary>Status</summary>
+
+```yml
+name: Status
+on:
+  push:
+    tags:
+      - 'v*'
+jobs:
+  ship:
+    name: Ship the new released package into the Library Supply Chain Infrastructure
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Library Repository
+      uses: actions/checkout@v3
+    - name: Ship the new released package into the Library Supply Chain Infrastructure
+      run: make install
+
+```
+</details>
+
 
 ## Continuous Testing
 
